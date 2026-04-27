@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Color Palette — keep gold/charcoal consistent site-wide */
+  --color-gold: #c9a84c;
+  --color-gold-light: #e2ba65;
+  --color-gold-dim: rgba(201, 168, 76, 0.15);
+  --color-warm-white: #f0ebe2;
+  --color-charcoal: #141210;
+  --color-charcoal-light: #1e1b18;
+  --color-obsidian: #090807;
+  /* Primary muted (nav, labels) */
+  --color-muted: #6b635c;
+  /* Body copy on dark — slightly lifted for readability (AA on #090807) */
+  --color-body: #a8a29a;
+
+  /* Typography — CSS vars injected by next/font */
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Base: only box-sizing here.
+ * Do NOT set margin/padding on * (unlayered) — in the cascade, unlayered rules
+ * outrank @layer utilities, so * { margin:0; padding:0 } breaks Tailwind mt/mb/pt/pb.
+ * Tailwind preflight (from @import "tailwindcss") already normalizes margins. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 }
 
+html {
+  scroll-behavior: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050403;
+  color: var(--color-warm-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Custom Cursor — hide native on desktop only when motion is OK ─ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+/* ─── Reduced motion: keep UI calm, preserve meaning via color not movement ─ */
+@media (prefers-reduced-motion: reduce) {
+  .grain::after {
+    opacity: 0.012;
+  }
+}
+
+/* ─── Selection ────────────────────────────── */
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
+}
+
+/* ─── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 2px;
+}
+
+/* ─── Utilities ────────────────────────────── */
+@layer utilities {
+  /* Clip-based overflow mask for text reveals */
+  .clip-text {
+    overflow: hidden;
+  }
+
+  /* Outline text effects */
+  .text-outline-gold {
+    -webkit-text-stroke: 1px var(--color-gold);
+    color: transparent;
+  }
+  .text-outline-white {
+    -webkit-text-stroke: 1px var(--color-warm-white);
+    color: transparent;
+  }
+
+  /* Subtle grain noise overlay via SVG filter */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: 0.035;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  /* Long-form text: less letter-spacing than eyebrow labels */
+  .text-prose-body {
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Section layout: horizontal padding set in unlayered rules below (reliable with * reset) */
+
+  .section-line {
+    @apply absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-gold/25 to-transparent;
+  }
+
+  .section-eyebrow {
+    @apply block text-gold text-[1.6rem] tracking-[0.4em] uppercase mb-2;
+    font-family: var(--font-sans);
+  }
+
+  /* Primary display title for all major sections (H2) */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 9.25vw, 8.75rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    @apply text-warm-white;
+  }
+
+  /* Tighter two-line section titles (e.g. About) */
+  .section-title-tight {
+    font-size: clamp(3.5rem, 7.75vw, 7.25rem);
+  }
+
+  .section-blurb {
+    @apply text-body text-sm w-full max-w-none leading-relaxed;
+    font-family: var(--font-sans);
+    letter-spacing: 0.02em;
+  }
+
+  /* Card surfaces — one border + bg token */
+  .card-surface {
+    @apply bg-charcoal-light border border-white/8;
+  }
+}
+
+/* Inner horizontal padding: unlayered so it stays predictable alongside layered utilities */
+.section-shell {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+  .section-shell {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-shell {
+    padding-left: 7rem;
+    padding-right: 7rem;
+  }
 }
