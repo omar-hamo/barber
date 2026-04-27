@@ -5,9 +5,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import MagneticWrapper from "./MagneticWrapper";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const TAGLINE = "Premium Barbershop & Grooming";
 
 // Character-by-character reveal with clip-from-below effect
 function CharReveal({
@@ -56,6 +56,9 @@ export default function Hero({ onBookClick }: Props) {
   const [mounted, setMounted] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
+  const { t, tArray } = useLocale();
+
+  const headlineWords = tArray("hero.headlineWords"); // ["THE","ART","OF","PRECISION"]
 
   useEffect(() => {
     if (reduceMotion) {
@@ -82,7 +85,7 @@ export default function Hero({ onBookClick }: Props) {
       <div className="absolute inset-0 z-0">
         <Image
           src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=85&fit=crop"
-          alt="Premium barbershop interior"
+          alt={t("hero.imageAlt")}
           fill
           priority
           className="object-cover scale-[1.04]"
@@ -116,39 +119,39 @@ export default function Hero({ onBookClick }: Props) {
             className="text-gold text-[0.62rem] tracking-[0.45em] uppercase"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            {TAGLINE}
+            {t("hero.tagline")}
           </span>
           <span className="h-px w-10 bg-gold/60" />
         </motion.div>
 
         {/* ── Character-split display heading ─────────── */}
         <div className="space-y-1 md:space-y-2">
-          {/* Line 1: THE  ART */}
+          {/* Line 1: words[0]  words[1] */}
           <div className="flex justify-center gap-5 md:gap-8" style={fontStyle}>
             <CharReveal
-              text="THE"
+              text={headlineWords[0] ?? "THE"}
               startDelay={0.18}
               active={mounted}
               instant={!!reduceMotion}
             />
             <CharReveal
-              text="ART"
+              text={headlineWords[1] ?? "ART"}
               startDelay={0.32}
               active={mounted}
               instant={!!reduceMotion}
             />
           </div>
 
-          {/* Line 2: OF  PRECISION (outline) */}
+          {/* Line 2: words[2]  words[3] (outline) */}
           <div className="flex justify-center gap-5 md:gap-8" style={fontStyle}>
             <CharReveal
-              text="OF"
+              text={headlineWords[2] ?? "OF"}
               startDelay={0.5}
               active={mounted}
               instant={!!reduceMotion}
             />
             <CharReveal
-              text="PRECISION"
+              text={headlineWords[3] ?? "PRECISION"}
               startDelay={0.58}
               active={mounted}
               instant={!!reduceMotion}
@@ -165,7 +168,7 @@ export default function Hero({ onBookClick }: Props) {
           className="mt-7 max-w-sm text-body text-base leading-relaxed text-prose-body"
           style={{ fontFamily: "var(--font-inter)" }}
         >
-          Where every cut tells a story of craftsmanship and timeless style.
+          {t("hero.subtitle")}
         </motion.p>
 
         {/* CTA — magnetic button */}
@@ -180,7 +183,7 @@ export default function Hero({ onBookClick }: Props) {
               ref={buttonRef}
               onClick={onBookClick}
               className="group relative inline-flex items-center gap-3 px-10 py-5 overflow-hidden"
-              aria-label="Open booking modal"
+              aria-label={t("hero.ctaAriaLabel")}
             >
               <span className="absolute inset-0 bg-gold" />
               <span className="absolute inset-0 bg-gold-light translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" />
@@ -190,7 +193,7 @@ export default function Hero({ onBookClick }: Props) {
                 className="relative text-obsidian font-semibold text-xs tracking-[0.22em] uppercase z-10"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Book Appointment
+                {t("hero.cta")}
               </span>
               {reduceMotion ? (
                 <span className="relative z-10 text-obsidian text-sm">→</span>
@@ -223,7 +226,7 @@ export default function Hero({ onBookClick }: Props) {
             className="text-[0.6rem] tracking-[0.3em] uppercase"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            Explore Services
+            {t("hero.exploreServices")}
           </span>
           <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" />
         </motion.a>
@@ -240,7 +243,7 @@ export default function Hero({ onBookClick }: Props) {
           className="text-muted/50 text-[0.58rem] tracking-[0.38em] uppercase"
           style={{ fontFamily: "var(--font-inter)" }}
         >
-          Scroll
+          {t("hero.scroll")}
         </span>
         {reduceMotion ? (
           <ChevronDown size={13} className="text-gold/55" />

@@ -4,16 +4,9 @@ import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, User, Scissors, Calendar, Clock, MessageSquare } from "lucide-react";
 import { useLenis } from "./LenisProvider";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-const SERVICES = [
-  "Signature Haircut — $45",
-  "Beard Sculpting — $30",
-  "Hot Towel Shave — $55",
-  "Haircut + Beard — $65",
-  "The Full Works — $90",
-];
 
 const TIMES = [
   "09:00","09:30","10:00","10:30","11:00","11:30",
@@ -54,6 +47,15 @@ interface Props {
 
 export default function BookingModal({ isOpen, onClose }: Props) {
   const lenisRef = useLenis();
+  const { t } = useLocale();
+
+  const SERVICES = [
+    t("modal.haircutOption"),
+    t("modal.beardOption"),
+    t("modal.shaveOption"),
+    t("modal.fullOption"),
+    t("modal.worksOption"),
+  ];
 
   // Stop/start Lenis scroll when modal opens/closes
   useEffect(() => {
@@ -110,7 +112,7 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                   className="text-gold text-[0.57rem] tracking-[0.45em] uppercase mb-1.5"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Reserve Your Session
+                  {t("modal.eyebrow")}
                 </p>
                 <h2
                   className="text-warm-white"
@@ -121,12 +123,12 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                     letterSpacing: "0.04em",
                   }}
                 >
-                  BOOK APPOINTMENT
+                  {t("modal.title")}
                 </h2>
               </div>
               <button
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t("modal.closeLabel")}
                 className="w-9 h-9 border border-white/10 flex items-center justify-center text-muted hover:border-gold hover:text-gold transition-all duration-300 shrink-0 mt-1"
               >
                 <X size={13} />
@@ -141,17 +143,17 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                 onClose();
               }}
             >
-              <Field label="Full Name" icon={User}>
+              <Field label={t("modal.fieldName")} icon={User}>
                 <input
                   type="text"
-                  placeholder="John Doe"
+                  placeholder={t("modal.placeholderName")}
                   required
                   className={inputCls}
                   style={{ fontFamily: "var(--font-inter)" }}
                 />
               </Field>
 
-              <Field label="Service" icon={Scissors}>
+              <Field label={t("modal.fieldService")} icon={Scissors}>
                 <select
                   required
                   defaultValue=""
@@ -159,7 +161,7 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
                   <option value="" disabled className="bg-charcoal">
-                    Choose a service
+                    {t("modal.placeholderService")}
                   </option>
                   {SERVICES.map((s) => (
                     <option key={s} value={s} className="bg-charcoal">
@@ -170,7 +172,7 @@ export default function BookingModal({ isOpen, onClose }: Props) {
               </Field>
 
               <div className="grid grid-cols-2 gap-4">
-                <Field label="Date" icon={Calendar}>
+                <Field label={t("modal.fieldDate")} icon={Calendar}>
                   <input
                     type="date"
                     min={today}
@@ -182,7 +184,7 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                     }}
                   />
                 </Field>
-                <Field label="Time" icon={Clock}>
+                <Field label={t("modal.fieldTime")} icon={Clock}>
                   <select
                     required
                     defaultValue=""
@@ -190,7 +192,7 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     <option value="" disabled className="bg-charcoal">
-                      Select time
+                      {t("modal.placeholderTime")}
                     </option>
                     {TIMES.map((t) => (
                       <option key={t} value={t} className="bg-charcoal">
@@ -201,9 +203,9 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                 </Field>
               </div>
 
-              <Field label="Special Requests (optional)" icon={MessageSquare}>
+              <Field label={t("modal.fieldRequests")} icon={MessageSquare}>
                 <textarea
-                  placeholder="Any notes for your barber..."
+                  placeholder={t("modal.placeholderNotes")}
                   rows={3}
                   className={`${inputCls} resize-none`}
                   style={{ fontFamily: "var(--font-inter)" }}
@@ -216,13 +218,13 @@ export default function BookingModal({ isOpen, onClose }: Props) {
                   className="w-full bg-gold text-obsidian py-4 text-xs font-semibold tracking-[0.25em] uppercase hover:bg-gold-light transition-colors duration-300"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Confirm Booking
+                  {t("modal.confirm")}
                 </button>
                 <p
                   className="text-muted/40 text-[0.57rem] text-center tracking-[0.2em] uppercase"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Confirmation via email within 2 hours
+                  {t("modal.confirmNote")}
                 </p>
               </div>
             </form>

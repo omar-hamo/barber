@@ -7,16 +7,14 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Scissors, Award, Clock } from "lucide-react";
 import { getPrefersReducedMotion } from "@/lib/prefersReducedMotion";
+import { useLocale } from "@/contexts/LocaleContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const stats = [
-  { icon: Scissors, value: "12+", label: "Expert Barbers" },
-  { icon: Award, value: "15K+", label: "Happy Clients" },
-  { icon: Clock, value: "10+", label: "Years of Craft" },
-];
+const STAT_ICONS = [Scissors, Award, Clock];
+const STAT_VALUES = ["12+", "15K+", "10+"];
 
 function FadeUp({
   children,
@@ -43,6 +41,13 @@ function FadeUp({
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
+  const { t } = useLocale();
+
+  const stats = [
+    { icon: STAT_ICONS[0], value: STAT_VALUES[0], label: t("about.statBarbers") },
+    { icon: STAT_ICONS[1], value: STAT_VALUES[1], label: t("about.statClients") },
+    { icon: STAT_ICONS[2], value: STAT_VALUES[2], label: t("about.statYears") },
+  ];
 
   useEffect(() => {
     if (!sectionRef.current || !imageWrapRef.current) return;
@@ -82,7 +87,7 @@ export default function About() {
             >
               <Image
                 src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=85&fit=crop"
-                alt="Our premium barbershop interior"
+                alt={t("about.imageAlt")}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -106,13 +111,13 @@ export default function About() {
               className="block text-4xl text-gold leading-none"
               style={{ fontFamily: "var(--font-bebas)" }}
             >
-              Since 2015
+              {t("about.since")}
             </span>
             <span
               className="block text-muted text-xs tracking-widest uppercase mt-1"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              A decade of excellence
+              {t("about.decadeLabel")}
             </span>
           </motion.div>
         </div>
@@ -120,11 +125,11 @@ export default function About() {
         {/* ── Text Column ──────────────────────── */}
         <div className="space-y-9">
           <FadeUp delay={0}>
-            <span className="section-eyebrow  !mb-0">Our Story</span>
+            <span className="section-eyebrow  !mb-0">{t("about.eyebrow")}</span>
             <h2 className="mt-3 section-title section-title-tight">
-              WHERE CRAFT
+              {t("about.headingLine1")}
               <br />
-              <span className="text-outline-gold">MEETS STYLE</span>
+              <span className="text-outline-gold">{t("about.headingLine2")}</span>
             </h2>
           </FadeUp>
 
@@ -133,10 +138,7 @@ export default function About() {
               className="text-body leading-relaxed max-w-md text-prose-body"
               style={{ fontFamily: "var(--font-inter)", fontSize: "0.95rem" }}
             >
-              We believe a great haircut is more than a trim — it&apos;s a
-              statement of character. Our master barbers fuse traditional
-              techniques with modern artistry, delivering a grooming experience
-              that is as precise as it is personal.
+              {t("about.body")}
             </p>
           </FadeUp>
 
@@ -148,7 +150,7 @@ export default function About() {
                 fontSize: "1.15rem",
               }}
             >
-              &ldquo;The details make the man. We make the details.&rdquo;
+              &ldquo;{t("about.quote")}&rdquo;
             </p>
           </FadeUp>
 
@@ -199,7 +201,7 @@ export default function About() {
               style={{ fontFamily: "var(--font-inter)" }}
             >
               <span className="text-xs tracking-[0.3em] uppercase">
-                Explore Services
+                {t("about.exploreServices")}
               </span>
               <span className="h-px w-8 bg-current transition-all duration-300 group-hover:w-14" />
             </a>

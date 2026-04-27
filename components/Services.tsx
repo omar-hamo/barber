@@ -3,44 +3,27 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Scissors, Zap, Droplets } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
 
-const services = [
-  {
-    icon: Scissors,
-    name: "Signature Haircut",
-    price: "$45",
-    desc: "A personalized cut tailored to your face shape and lifestyle. Finished with expert styling and premium product.",
-    duration: "45 min",
-    tag: "Most Popular",
-  },
-  {
-    icon: Zap,
-    name: "Beard Sculpting",
-    price: "$30",
-    desc: "Expert beard shaping, trimming, and line detailing to define your look with sharp, clean precision.",
-    duration: "30 min",
-    tag: null,
-  },
-  {
-    icon: Droplets,
-    name: "Hot Towel Shave",
-    price: "$55",
-    desc: "A ritual straight-razor shave with hot towel preparation, pre-shave oil, and post-shave balm treatment.",
-    duration: "60 min",
-    tag: "Signature",
-  },
+const SERVICE_STATIC = [
+  { id: "haircut", icon: Scissors, price: "$45", duration: "45 min", tagKey: "popular" as const },
+  { id: "beard",   icon: Zap,      price: "$30", duration: "30 min", tagKey: null },
+  { id: "shave",   icon: Droplets, price: "$55", duration: "60 min", tagKey: "signature" as const },
 ];
 
-type Service = (typeof services)[number];
+type ServiceDef = (typeof SERVICE_STATIC)[number];
+type Service = ServiceDef & { name: string; desc: string; tag: string | null };
 
 function TiltCard({
   service,
   index,
   onBookClick,
+  bookLabel,
 }: {
   service: Service;
   index: number;
   onBookClick?: () => void;
+  bookLabel: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
@@ -188,7 +171,7 @@ function TiltCard({
             className="text-gold text-[0.6rem] tracking-[0.35em] uppercase"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            Book This Service
+            {bookLabel}
           </span>
           <span className="h-px flex-1 mx-4 bg-gold/20" />
           <span className="text-gold text-sm">→</span>
@@ -203,6 +186,17 @@ export default function Services({
 }: {
   onBookClick?: () => void;
 }) {
+  const { t } = useLocale();
+
+  const services: Service[] = SERVICE_STATIC.map((s) => ({
+    ...s,
+    name: t(`services.${s.id}.name`),
+    desc: t(`services.${s.id}.desc`),
+    tag: s.tagKey === "popular" ? t("services.tagPopular")
+       : s.tagKey === "signature" ? t("services.tagSignature")
+       : null,
+  }));
+
   return (
     <section
       id="services"
@@ -222,7 +216,7 @@ export default function Services({
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="section-eyebrow text-center"
             >
-              What We Offer
+              {t("services.eyebrow")}
             </motion.span>
             <div className="mt-2">
               <motion.h2
@@ -236,7 +230,7 @@ export default function Services({
                 }}
                 className="section-title text-center"
               >
-                OUR SERVICES
+                {t("services.title")}
               </motion.h2>
             </div>
           </div>
@@ -257,10 +251,11 @@ export default function Services({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 items-stretch">
           {services.map((svc, i) => (
             <TiltCard
-              key={svc.name}
+              key={svc.id}
               service={svc}
               index={i}
               onBookClick={onBookClick}
+              bookLabel={t("services.bookThisService")}
             />
           ))}
         </div>
@@ -277,15 +272,14 @@ export default function Services({
             className="text-body text-sm text-prose-body w-full max-w-none"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            All services include a complimentary consultation and styling
-            recommendation.
+            {t("services.blurb")}
           </p>
           <a
             href="#"
             className="group inline-flex items-center gap-3 bg-gold text-obsidian px-8 py-4 text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gold-light transition-colors duration-300 shrink-0"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            View Full Menu
+            {t("services.viewFullMenu")}
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>

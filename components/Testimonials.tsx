@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -122,6 +123,7 @@ function MarqueeRow({
 }
 
 export default function Testimonials() {
+  const { t } = useLocale();
   return (
     <section className="relative w-full max-w-none py-32 md:py-20 bg-obsidian overflow-hidden">
       <div />
@@ -140,7 +142,7 @@ export default function Testimonials() {
               transition={{ duration: 0.7, ease: EXPO }}
               className="section-eyebrow text-center"
             >
-              Client Stories
+              {t("testimonials.eyebrow")}
             </motion.span>
             <div>
               <motion.h2
@@ -150,7 +152,7 @@ export default function Testimonials() {
                 transition={{ duration: 1, delay: 0.1, ease: EXPO }}
                 className="section-title text-center"
               >
-                WHAT THEY SAY
+                {t("testimonials.title")}
               </motion.h2>
             </div>
           </div>

@@ -3,46 +3,38 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { GripHorizontal } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const barbers = [
+const BARBER_STATIC = [
   {
+    id: "marcus",
     name: "Marcus Reid",
-    role: "Master Barber",
-    specialty: "Fade & Taper Specialist",
     years: "8 Yrs",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=720&q=80&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=720&q=80&fit=crop&crop=face",
   },
   {
+    id: "ethan",
     name: "Ethan Cole",
-    role: "Style Director",
-    specialty: "Classic & Modern Cuts",
     years: "12 Yrs",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=720&q=80&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=720&q=80&fit=crop&crop=face",
   },
   {
+    id: "lorenzo",
     name: "Lorenzo Vega",
-    role: "Beard Artist",
-    specialty: "Razor & Sculpting Expert",
     years: "6 Yrs",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=720&q=80&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=720&q=80&fit=crop&crop=face",
   },
   {
+    id: "james",
     name: "James Park",
-    role: "Senior Barber",
-    specialty: "Korean & Textured Styles",
     years: "9 Yrs",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=720&q=80&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=720&q=80&fit=crop&crop=face",
   },
 ];
 
-type Barber = (typeof barbers)[number];
+type Barber = (typeof BARBER_STATIC)[number] & { role: string; specialty: string };
 
 function BarberCard({ barber, index }: { barber: Barber; index: number }) {
   return (
@@ -112,6 +104,13 @@ export default function Team() {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragWidth, setDragWidth] = useState(0);
+  const { t } = useLocale();
+
+  const barbers: Barber[] = BARBER_STATIC.map((b) => ({
+    ...b,
+    role: t(`team.${b.id}Role`),
+    specialty: t(`team.${b.id}Specialty`),
+  }));
 
   useEffect(() => {
     const measure = () => {
@@ -144,7 +143,7 @@ export default function Team() {
               transition={{ duration: 0.7, ease: EXPO }}
               className="section-eyebrow text-center"
             >
-              The Craftsmen
+              {t("team.eyebrow")}
             </motion.span>
             <div className="">
               <motion.h2
@@ -154,7 +153,7 @@ export default function Team() {
                 transition={{ duration: 1, delay: 0.1, ease: EXPO }}
                 className="section-title text-center"
               >
-                MEET THE MASTERS
+                {t("team.title")}
               </motion.h2>
             </div>
           </div>
@@ -178,10 +177,13 @@ export default function Team() {
       </div>
 
       {/* Draggable carousel — padded via section-shell; track centers when it fits */}
+      {/* أزلنا justify-center واستبدلناها بـ overflow-hidden */}
       <div
         ref={containerRef}
-        className="section-shell w-full overflow-hidden cursor-grab active:cursor-grabbing flex justify-center"
+        className="w-full overflow-hidden justify-center  flex  cursor-grab active:cursor-grabbing "
       >
+        {/* تأكد أن dragConstraints محسوبة بدقة في الـ useEffect الخاص بك */}
+        {/* التعديل هنا: أضفنا px-10 أو px-20 لضمان وجود مساحة قبل أول كارد وبعد آخر كارد */}
         <motion.div
           ref={trackRef}
           drag="x"
@@ -189,10 +191,12 @@ export default function Team() {
           dragElastic={0.06}
           dragTransition={{ bounceStiffness: 280, bounceDamping: 45 }}
           whileDrag={{ cursor: "grabbing" }}
-          className="flex gap-5 w-max pb-2"
+          className="md:flex md:gap-5 w-max md:px-20"
         >
           {barbers.map((barber, i) => (
-            <BarberCard key={barber.name} barber={barber} index={i} />
+            <div key={barber.name} className="mb-20 md:mb-0">
+              <BarberCard key={barber.name} barber={barber} index={i} />
+            </div>
           ))}
         </motion.div>
       </div>

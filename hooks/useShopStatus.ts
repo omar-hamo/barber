@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/contexts/LocaleContext";
 
 export type ShopStatus = {
   isOpen: boolean;
@@ -10,6 +11,7 @@ export type ShopStatus = {
 
 export function useShopStatus(): ShopStatus | null {
   const [status, setStatus] = useState<ShopStatus | null>(null);
+  const { t } = useLocale();
 
   useEffect(() => {
     const compute = () => {
@@ -25,11 +27,11 @@ export function useShopStatus(): ShopStatus | null {
         parts.find((p) => p.type === "weekday")?.value?.toLowerCase() ?? "";
       const hour = parseInt(
         parts.find((p) => p.type === "hour")?.value ?? "0",
-        10
+        10,
       );
       const minute = parseInt(
         parts.find((p) => p.type === "minute")?.value ?? "0",
-        10
+        10,
       );
       const total = hour * 60 + minute;
 
@@ -41,27 +43,26 @@ export function useShopStatus(): ShopStatus | null {
       if (isSunday) {
         setStatus({
           isOpen: false,
-          label: "Closed Today",
-          detail: "Opens Monday at 09:00",
+          label: t("shopStatus.closedToday"),
+          detail: t("shopStatus.opensMonday"),
         });
       } else if (isWorking) {
-        const closeLabel = isSaturday ? "18:00" : "20:00";
         setStatus({
           isOpen: true,
-          label: "Open Now",
-          detail: `Closes at ${closeLabel}`,
+          label: t("shopStatus.openNow"),
+          detail: t(isSaturday ? "shopStatus.closesAt18" : "shopStatus.closesAt20"),
         });
       } else if (total < 9 * 60) {
         setStatus({
           isOpen: false,
-          label: "Not Yet Open",
-          detail: "Opens at 09:00",
+          label: t("shopStatus.notYetOpen"),
+          detail: t("shopStatus.opensAt09"),
         });
       } else {
         setStatus({
           isOpen: false,
-          label: "Closed",
-          detail: "Opens tomorrow at 09:00",
+          label: t("shopStatus.closed"),
+          detail: t("shopStatus.opensTomorrow"),
         });
       }
     };
@@ -69,7 +70,7 @@ export function useShopStatus(): ShopStatus | null {
     compute();
     const id = setInterval(compute, 60_000);
     return () => clearInterval(id);
-  }, []);
+  }, [t]);
 
   return status;
 }

@@ -2,43 +2,20 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const galleryImages = [
-  {
-    src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=80&fit=crop",
-    alt: "Precision haircut",
-    wide: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=80&fit=crop",
-    alt: "Beard grooming",
-    wide: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=80&fit=crop",
-    alt: "Barbershop atmosphere",
-    wide: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=700&q=80&fit=crop",
-    alt: "Classic cut",
-    wide: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80&fit=crop",
-    alt: "Barber tools",
-    wide: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80&fit=crop",
-    alt: "Fresh cut styling",
-    wide: true,
-  },
+const GALLERY_SRCS = [
+  { src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=80&fit=crop", wide: false },
+  { src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=80&fit=crop", wide: true  },
+  { src: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=80&fit=crop", wide: false },
+  { src: "https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=700&q=80&fit=crop",   wide: true  },
+  { src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80&fit=crop", wide: false },
+  { src: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80&fit=crop", wide: true  },
 ];
 
-const ITEMS = [...galleryImages, ...galleryImages];
+type GalleryImage = { src: string; wide: boolean; alt: string };
 
 function GalleryRow({
   items,
@@ -46,7 +23,7 @@ function GalleryRow({
   reverse = false,
   rowHeight = "h-64 md:h-72",
 }: {
-  items: typeof ITEMS;
+  items: GalleryImage[];
   duration: number;
   reverse?: boolean;
   rowHeight?: string;
@@ -86,6 +63,14 @@ function GalleryRow({
 }
 
 export default function Gallery() {
+  const { t } = useLocale();
+
+  const galleryImages: GalleryImage[] = GALLERY_SRCS.map((item, i) => ({
+    ...item,
+    alt: t(`gallery.alt${i}`),
+  }));
+  const ITEMS = [...galleryImages, ...galleryImages];
+
   return (
     <section
       id="gallery"
@@ -104,7 +89,7 @@ export default function Gallery() {
               transition={{ duration: 0.7, ease: EXPO }}
               className="section-eyebrow text-center"
             >
-              Our Portfolio
+              {t("gallery.eyebrow")}
             </motion.span>
             <div>
               <motion.h2
@@ -114,7 +99,7 @@ export default function Gallery() {
                 transition={{ duration: 1, delay: 0.1, ease: EXPO }}
                 className="section-title text-center"
               >
-                OUR WORK
+                {t("gallery.title")}
               </motion.h2>
             </div>
           </div>

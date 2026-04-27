@@ -6,11 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import MagneticWrapper from "./MagneticWrapper";
 import { getPrefersReducedMotion } from "@/lib/prefersReducedMotion";
+import { useLocale } from "@/contexts/LocaleContext";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const LINE1 = ["READY", "FOR", "A"];
-const LINE2 = ["FRESH", "LOOK?"];
 
 interface Props {
   onBookClick?: () => void;
@@ -22,6 +20,10 @@ export default function FinalContentSection({ onBookClick }: Props) {
   const wordEls = useRef<(HTMLSpanElement | null)[]>([]);
   const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
+  const { t } = useLocale();
+
+  const LINE1 = [t("final.line1Word0"), t("final.line1Word1"), t("final.line1Word2")];
+  const LINE2 = [t("final.line2Word0"), t("final.line2Word1")];
 
   useEffect(() => {
     if (!sectionRef.current || !panelRef.current) return;
@@ -140,7 +142,7 @@ export default function FinalContentSection({ onBookClick }: Props) {
         <div className="section-shell relative z-10">
           {/* Eyebrow */}
           <p ref={eyebrowRef} className="section-eyebrow mb-8">
-            Lasting impression
+            {t("final.eyebrow")}
           </p>
 
           {/* Line 1: READY FOR A */}
@@ -194,7 +196,7 @@ export default function FinalContentSection({ onBookClick }: Props) {
                 className="group inline-flex items-center gap-3 bg-gold text-obsidian px-10 py-4 font-semibold text-xs tracking-[0.24em] uppercase hover:bg-gold-light transition-colors duration-300"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Book Now
+                {t("final.cta")}
                 <ArrowUpRight
                   size={14}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

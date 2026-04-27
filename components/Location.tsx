@@ -4,17 +4,19 @@ import { motion } from "framer-motion";
 import { MapPin, Phone, Clock, ArrowUpRight } from "lucide-react";
 import MagneticWrapper from "./MagneticWrapper";
 import { useShopStatus } from "@/hooks/useShopStatus";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const HOURS = [
-  { day: "Monday – Friday", time: "09:00 – 20:00" },
-  { day: "Saturday", time: "09:00 – 18:00" },
-  { day: "Sunday", time: "Closed" },
-];
-
 export default function Location() {
   const shopStatus = useShopStatus();
+  const { t } = useLocale();
+
+  const HOURS = [
+    { day: t("location.hoursWeekdayLabel"),  time: "09:00 – 20:00", isClosed: false },
+    { day: t("location.hoursSaturdayLabel"), time: "09:00 – 18:00", isClosed: false },
+    { day: t("location.hoursSundayLabel"),   time: t("location.hoursClosed"), isClosed: true },
+  ];
 
   return (
     <section
@@ -33,7 +35,7 @@ export default function Location() {
             transition={{ duration: 0.7, ease: EXPO }}
             className="section-eyebrow"
           >
-            Find Us
+            {t("location.eyebrow")}
           </motion.span>
           <div className="overflow-hidden">
             <motion.h2
@@ -43,7 +45,7 @@ export default function Location() {
               transition={{ duration: 1, delay: 0.1, ease: EXPO }}
               className="section-title"
             >
-              OUR LOCATION
+              {t("location.title")}
             </motion.h2>
           </div>
         </div>
@@ -70,7 +72,7 @@ export default function Location() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Blade & Co. location"
+              title={t("location.mapTitle")}
             />
             {/* Frame */}
             <div className="absolute inset-0 border border-gold/15 pointer-events-none" />
@@ -81,7 +83,7 @@ export default function Location() {
                 className="text-warm-white text-xs"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Enschede, NL
+                {t("location.mapLabel")}
               </span>
             </div>
           </motion.div>
@@ -138,7 +140,7 @@ export default function Location() {
                   <br />
                   7511 JK Enschede
                   <br />
-                  Netherlands
+                  {t("location.country")}
                 </address>
               </div>
               <div className="flex items-center gap-4">
@@ -161,10 +163,10 @@ export default function Location() {
                   className="text-gold text-[0.58rem] tracking-[0.42em] uppercase"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Opening Hours
+                  {t("location.openingHours")}
                 </h4>
               </div>
-              {HOURS.map(({ day, time }) => (
+              {HOURS.map(({ day, time, isClosed }) => (
                 <div
                   key={day}
                   className="flex items-center justify-between py-2.5 border-b border-white/5"
@@ -177,7 +179,7 @@ export default function Location() {
                   </span>
                   <span
                     className={`text-xs ${
-                      time === "Closed" ? "text-muted/35" : "text-warm-white/80"
+                      isClosed ? "text-muted/35" : "text-warm-white/80"
                     }`}
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
@@ -196,7 +198,7 @@ export default function Location() {
                 className="group inline-flex items-center gap-3 border border-gold/20 text-warm-white/80 px-7 py-3.5 text-xs tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition-all duration-300"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Get Directions
+                {t("location.getDirections")}
                 <ArrowUpRight
                   size={12}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -6,6 +6,8 @@ import MotionProvider from "@/components/MotionProvider";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import MobileBookFab from "@/components/MobileBookFab";
+import { LocaleProvider } from "@/contexts/LocaleContext";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -44,14 +46,17 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${cormorant.variable} ${inter.variable}`}
     >
       <body className="text-warm-white antialiased">
-        <LenisProvider>
-          <MotionProvider>
-            <CustomCursor />
-            <Header />
-            {children}
-            <MobileBookFab />
-          </MotionProvider>
-        </LenisProvider>
+        <LocaleProvider>
+          <LenisProvider>
+            <MotionProvider>
+              <CustomCursor />
+              <Header />
+              {children}
+              <MobileBookFab />
+              <LanguageSwitcher />
+            </MotionProvider>
+          </LenisProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -4,15 +4,10 @@ import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import MagneticWrapper from "./MagneticWrapper";
 import { useLenis } from "./LenisProvider";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const NAV_LINKS = [
-  { label: "Home",     href: "#home",     section: "home"     },
-  { label: "Services", href: "#services", section: "services" },
-  { label: "Pricing",  href: "#booking",  section: "booking"  },
-  { label: "Contact",  href: "#contact",  section: "contact"  },
-] as const;
 
 // ─── Morphing hamburger ───────────────────────────────────────────
 
@@ -98,8 +93,16 @@ export default function Header() {
   const lastScrollY = useRef(0);
   const rafPending  = useRef(false);
   const lenisRef    = useLenis();
-  const dotId       = useId();           // stable layoutId per instance
+  const dotId       = useId();
   const reduceMotion = useReducedMotion();
+  const { t } = useLocale();
+
+  const NAV_LINKS = [
+    { label: t("nav.home"),     href: "#home",     section: "home"     },
+    { label: t("nav.services"), href: "#services", section: "services" },
+    { label: t("nav.pricing"),  href: "#booking",  section: "booking"  },
+    { label: t("nav.contact"),  href: "#contact",  section: "contact"  },
+  ];
 
   // Sync with real scroll before any "scroll" listener runs (restored scroll / Lenis)
   // so the first delta isn't huge and we don't yank the bar off-screen.
@@ -287,7 +290,7 @@ export default function Header() {
                       }}
                       className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent -skew-x-12 pointer-events-none"
                     />
-                    <span className="relative z-10">Book Appointment</span>
+                    <span className="relative z-10">{t("nav.bookAppointment")}</span>
                   </button>
                 </MagneticWrapper>
               </div>
@@ -298,13 +301,13 @@ export default function Header() {
                 className="md:hidden text-gold text-[0.56rem] tracking-[0.3em] uppercase"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Book
+                {t("nav.bookShort")}
               </button>
 
               {/* Hamburger button */}
               <button
                 onClick={() => setMenuOpen((o) => !o)}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-sm hover:bg-white/5 transition-colors duration-200"
@@ -356,7 +359,7 @@ export default function Header() {
               className="absolute top-[88px] left-6 text-muted/30 text-[0.52rem] tracking-[0.5em] uppercase"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              Navigation
+              {t("nav.navigation")}
             </motion.p>
 
             {/* Nav links — staggered slide-up */}
@@ -419,7 +422,7 @@ export default function Header() {
               className="relative z-10 mt-8 bg-gold text-obsidian px-12 py-4 font-bold tracking-[0.28em] uppercase hover:bg-gold-light transition-colors duration-300"
               style={{ fontFamily: "var(--font-inter)", fontSize: "0.68rem" }}
             >
-              Book Appointment
+              {t("nav.bookAppointment")}
             </motion.button>
 
             {/* Footer tag line */}
@@ -430,7 +433,7 @@ export default function Header() {
               className="absolute bottom-8 text-muted/25 text-[0.52rem] tracking-[0.45em] uppercase"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              Premium Barbershop &nbsp;·&nbsp; Amsterdam
+              {t("nav.tagline")}
             </motion.p>
           </motion.div>
         )}

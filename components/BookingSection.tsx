@@ -12,102 +12,32 @@ import {
   ChevronRight,
   Check,
 } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// ─── Data ─────────────────────────────────────────────────────────
+// ─── Static Data (no translated strings) ─────────────────────────
 
-const SERVICES = [
-  {
-    id: "haircut",
-    name: "Signature Haircut",
-    price: 45,
-    duration: "45 min",
-    icon: Scissors,
-    desc: "Personalized cut & expert styling",
-  },
-  {
-    id: "beard",
-    name: "Beard Sculpting",
-    price: 30,
-    duration: "30 min",
-    icon: Zap,
-    desc: "Sharp lines & precision detail",
-  },
-  {
-    id: "shave",
-    name: "Hot Towel Shave",
-    price: 55,
-    duration: "60 min",
-    icon: Droplets,
-    desc: "Classic straight razor ritual",
-  },
-  {
-    id: "full",
-    name: "The Full Package",
-    price: 90,
-    duration: "90 min",
-    icon: Award,
-    desc: "Complete premium experience",
-  },
+const SERVICES_STATIC = [
+  { id: "haircut", price: 45, duration: "45 min", icon: Scissors },
+  { id: "beard",   price: 30, duration: "30 min", icon: Zap      },
+  { id: "shave",   price: 55, duration: "60 min", icon: Droplets },
+  { id: "full",    price: 90, duration: "90 min", icon: Award    },
 ];
 
-const BARBERS = [
-  {
-    id: "marcus",
-    name: "Marcus Reid",
-    role: "Master Barber",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=480&q=80&fit=crop&crop=face",
-  },
-  {
-    id: "ethan",
-    name: "Ethan Cole",
-    role: "Style Director",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=480&q=80&fit=crop&crop=face",
-  },
-  {
-    id: "lorenzo",
-    name: "Lorenzo Vega",
-    role: "Beard Artist",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=480&q=80&fit=crop&crop=face",
-  },
-  {
-    id: "james",
-    name: "James Park",
-    role: "Senior Barber",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=480&q=80&fit=crop&crop=face",
-  },
+const BARBERS_STATIC = [
+  { id: "marcus",  name: "Marcus Reid",  image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=480&q=80&fit=crop&crop=face" },
+  { id: "ethan",   name: "Ethan Cole",   image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=480&q=80&fit=crop&crop=face" },
+  { id: "lorenzo", name: "Lorenzo Vega", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=480&q=80&fit=crop&crop=face" },
+  { id: "james",   name: "James Park",   image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=480&q=80&fit=crop&crop=face" },
 ];
 
 const TIME_SLOTS = [
-  "09:00",
-  "09:30",
-  "10:00",
-  "10:30",
-  "11:00",
-  "11:30",
-  "12:00",
-  "12:30",
-  "13:00",
-  "13:30",
-  "14:00",
-  "14:30",
-  "15:00",
-  "15:30",
-  "16:00",
-  "16:30",
-  "17:00",
-  "17:30",
-  "18:00",
-  "18:30",
-  "19:00",
+  "09:00","09:30","10:00","10:30","11:00","11:30",
+  "12:00","12:30","13:00","13:30","14:00","14:30",
+  "15:00","15:30","16:00","16:30","17:00","17:30",
+  "18:00","18:30","19:00",
 ];
-
-const STEP_LABELS = ["Service", "Barber", "Schedule", "Details"];
 
 // ─── Types ────────────────────────────────────────────────────────
 
@@ -186,9 +116,15 @@ function ServiceStep({
   selected: string | null;
   onSelect: (id: string) => void;
 }) {
+  const { t } = useLocale();
+  const SERVICES = SERVICES_STATIC.map((s) => ({
+    ...s,
+    name: t(`booking.${s.id}Name`),
+    desc: t(`booking.${s.id}Desc`),
+  }));
   return (
     <div>
-      <StepTitle>Select a Service</StepTitle>
+      <StepTitle>{t("booking.step1Title")}</StepTitle>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
         {SERVICES.map((svc) => {
           const Icon = svc.icon;
@@ -299,14 +235,19 @@ function BarberStep({
   selected: string | null;
   onSelect: (id: string) => void;
 }) {
+  const { t } = useLocale();
+  const BARBERS = BARBERS_STATIC.map((b) => ({
+    ...b,
+    role: t(`booking.${b.id}Role`),
+  }));
   return (
     <div>
-      <StepTitle>Choose Your Barber</StepTitle>
+      <StepTitle>{t("booking.step2Title")}</StepTitle>
       <p
         className="text-muted text-xs mt-1 mb-5"
         style={{ fontFamily: "var(--font-inter)" }}
       >
-        Any preference? Each master will deliver perfection.
+        {t("booking.step2Subtitle")}
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {BARBERS.map((barber) => {
@@ -398,9 +339,13 @@ function BarberStep({
 function Calendar({
   value,
   onChange,
+  monthLocale,
+  dayHeaders,
 }: {
   value: Date | null;
   onChange: (d: Date) => void;
+  monthLocale: string;
+  dayHeaders: string[];
 }) {
   const [viewDate, setViewDate] = useState(() => {
     const now = new Date();
@@ -441,12 +386,12 @@ function Calendar({
     viewDate.getFullYear() === today.getFullYear() &&
     viewDate.getMonth() === today.getMonth();
 
-  const monthLabel = viewDate.toLocaleString("en-US", {
+  const monthLabel = viewDate.toLocaleString(monthLocale, {
     month: "long",
     year: "numeric",
   });
 
-  const DAY_HEADS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const DAY_HEADS = dayHeaders.length === 7 ? dayHeaders : ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
   return (
     <div>
@@ -545,6 +490,14 @@ function ScheduleStep({
   onDateChange: (d: Date) => void;
   onTimeChange: (t: string) => void;
 }) {
+  const { t, locale } = useLocale();
+  const dateLocale  = locale === "nl" ? "nl-NL" : "en-GB";
+  const monthLocale = locale === "nl" ? "nl-NL" : "en-US";
+  const dayHeaders  = [
+    t("booking.dayMo"), t("booking.dayTu"), t("booking.dayWe"),
+    t("booking.dayTh"), t("booking.dayFr"), t("booking.daySa"), t("booking.daySu"),
+  ];
+
   const now = new Date();
   const todayStr = new Date(
     now.getFullYear(),
@@ -557,16 +510,16 @@ function ScheduleStep({
   const isSlotDisabled = (slot: string) => {
     if (!isToday) return false;
     const [h, m] = slot.split(":").map(Number);
-    return h * 60 + m <= nowMins + 30; // 30-min buffer
+    return h * 60 + m <= nowMins + 30;
   };
 
   return (
     <div>
-      <StepTitle>Pick a Date &amp; Time</StepTitle>
+      <StepTitle>{t("booking.step3Title")}</StepTitle>
 
       {/* Calendar */}
       <div className="mt-5 bg-charcoal border border-white/6 p-4 rounded-none">
-        <Calendar value={date} onChange={onDateChange} />
+        <Calendar value={date} onChange={onDateChange} monthLocale={monthLocale} dayHeaders={dayHeaders} />
       </div>
 
       {/* Time slots — appear after date is selected */}
@@ -583,8 +536,8 @@ function ScheduleStep({
               className="text-muted/60 text-[0.58rem] tracking-[0.35em] uppercase mb-2.5"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              Available Times —{" "}
-              {date.toLocaleDateString("en-GB", {
+              {t("booking.availableTimes")} —{" "}
+              {date.toLocaleDateString(dateLocale, {
                 weekday: "short",
                 day: "numeric",
                 month: "short",
@@ -703,24 +656,25 @@ function DetailsStep({
   onPhoneChange: (v: string) => void;
   errors: { name?: string; phone?: string };
 }) {
+  const { t } = useLocale();
   return (
     <div>
-      <StepTitle>Your Details</StepTitle>
+      <StepTitle>{t("booking.step4Title")}</StepTitle>
       <p
         className="text-muted text-xs mt-1.5 mb-9"
         style={{ fontFamily: "var(--font-inter)" }}
       >
-        Almost there — just a few details to confirm your booking.
+        {t("booking.step4Subtitle")}
       </p>
       <div className="space-y-7">
         <FloatingInput
-          label="Full Name"
+          label={t("booking.fieldName")}
           value={name}
           onChange={onNameChange}
           error={errors.name}
         />
         <FloatingInput
-          label="Phone Number"
+          label={t("booking.fieldPhone")}
           value={phone}
           onChange={onPhoneChange}
           type="tel"
@@ -835,20 +789,25 @@ function SuccessState({
   booking: BookingData;
   onReset: () => void;
 }) {
+  const { t, locale } = useLocale();
+  const SERVICES = SERVICES_STATIC.map((s) => ({ ...s, name: t(`booking.${s.id}Name`) }));
+  const BARBERS  = BARBERS_STATIC.map((b) => ({ ...b }));
+  const dateLocale = locale === "nl" ? "nl-NL" : "en-GB";
+
   const svc = SERVICES.find((s) => s.id === booking.service);
   const barber = BARBERS.find((b) => b.id === booking.barber);
-  const dateStr = booking.date?.toLocaleDateString("en-GB", {
+  const dateStr = booking.date?.toLocaleDateString(dateLocale, {
     weekday: "long",
     day: "numeric",
     month: "long",
   });
 
   const summary = [
-    { label: "Service", value: svc?.name },
-    { label: "Barber", value: barber?.name },
-    { label: "Date", value: dateStr },
-    { label: "Time", value: booking.time },
-    { label: "Name", value: booking.name },
+    { label: t("booking.summaryService"), value: svc?.name },
+    { label: t("booking.summaryBarber"),  value: barber?.name },
+    { label: t("booking.summaryDate"),    value: dateStr },
+    { label: t("booking.summaryTime"),    value: booking.time },
+    { label: t("booking.summaryName"),    value: booking.name },
   ];
 
   return (
@@ -876,14 +835,13 @@ function SuccessState({
             lineHeight: 1,
           }}
         >
-          SEE YOU SOON!
+          {t("booking.successHeadline")}
         </h3>
         <p
           className="text-muted text-sm mt-2"
           style={{ fontFamily: "var(--font-inter)" }}
         >
-          Your appointment is confirmed. We&apos;ll reach out to confirm the
-          details.
+          {t("booking.successBody")}
         </p>
       </motion.div>
 
@@ -927,7 +885,7 @@ function SuccessState({
         className="relative z-10 mt-7 text-muted/45 text-[0.58rem] tracking-[0.3em] uppercase hover:text-gold transition-colors duration-300"
         style={{ fontFamily: "var(--font-inter)" }}
       >
-        Book Another Appointment
+        {t("booking.bookAnother")}
       </motion.button>
     </div>
   );
@@ -936,6 +894,7 @@ function SuccessState({
 // ─── Main Component ───────────────────────────────────────────────
 
 export default function BookingSection() {
+  const { t } = useLocale();
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(1);
   const [success, setSuccess] = useState(false);
@@ -960,21 +919,27 @@ export default function BookingSection() {
   const validate = (): boolean => {
     const e: StepErrors = {};
     if (step === 1 && !booking.service)
-      e.service = "Please select a service to continue.";
-    if (step === 2 && !booking.barber) e.barber = "Please choose your barber.";
+      e.service = t("booking.errService");
+    if (step === 2 && !booking.barber)
+      e.barber = t("booking.errBarber");
     if (step === 3) {
-      if (!booking.date) e.date = "Please select a date.";
-      else if (!booking.time) e.time = "Please select a time slot.";
+      if (!booking.date) e.date = t("booking.errDate");
+      else if (!booking.time) e.time = t("booking.errTime");
     }
     if (step === 4) {
       if (booking.name.trim().length < 2)
-        e.name = "Please enter your full name.";
+        e.name = t("booking.errName");
       if (booking.phone.trim().length < 7)
-        e.phone = "Please enter a valid phone number.";
+        e.phone = t("booking.errPhone");
     }
     setErrors(e);
     return Object.keys(e).length === 0;
   };
+
+  // Selected service/barber sidebar preview (computed with translations)
+  const SERVICES = SERVICES_STATIC.map((s) => ({ ...s, name: t(`booking.${s.id}Name`), desc: t(`booking.${s.id}Desc`) }));
+  const BARBERS  = BARBERS_STATIC.map((b) => ({ ...b, role: t(`booking.${b.id}Role`) }));
+  const STEP_LABELS = [t("booking.step1Label"), t("booking.step2Label"), t("booking.step3Label"), t("booking.step4Label")];
 
   const next = () => {
     if (!validate()) return;
@@ -1003,7 +968,6 @@ export default function BookingSection() {
     });
   };
 
-  // Selected service/barber for sidebar preview
   const selectedSvc = SERVICES.find((s) => s.id === booking.service);
   const selectedBarber = BARBERS.find((b) => b.id === booking.barber);
 
@@ -1026,7 +990,7 @@ export default function BookingSection() {
               transition={{ duration: 0.7, ease: EXPO }}
               className="section-eyebrow text-center"
             >
-              Reserve Your Session
+              {t("booking.eyebrow")}
             </motion.span>
             <div className="">
               <motion.h2
@@ -1036,7 +1000,7 @@ export default function BookingSection() {
                 transition={{ duration: 1, delay: 0.1, ease: EXPO }}
                 className="section-title text-center"
               >
-                BOOK AN APPOINTMENT
+                {t("booking.title")}
               </motion.h2>
             </div>
           </div>
@@ -1082,8 +1046,7 @@ export default function BookingSection() {
                   fontSize: "1.05rem",
                 }}
               >
-                &ldquo;The booking was seamless and the experience exceeded
-                every expectation.&rdquo;
+                &ldquo;{t("booking.quote")}&rdquo;
               </p>
               <p
                 className="text-muted/60 text-[0.58rem] tracking-widest uppercase mt-3"
@@ -1326,7 +1289,7 @@ export default function BookingSection() {
                     >
                       <ChevronLeft size={14} />
                       <span className="text-[0.6rem] tracking-[0.22em] uppercase">
-                        Back
+                        {t("booking.back")}
                       </span>
                     </button>
                   ) : (
@@ -1340,7 +1303,7 @@ export default function BookingSection() {
                     className="group relative inline-flex items-center gap-2.5 bg-gold text-obsidian px-9 py-3.5 text-xs font-bold tracking-[0.22em] uppercase overflow-hidden hover:bg-gold-light transition-colors duration-300"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
-                    <span>{step === 4 ? "Confirm Booking" : "Continue"}</span>
+                    <span>{step === 4 ? t("booking.confirmBooking") : t("booking.continue")}</span>
                     <ChevronRight
                       size={13}
                       className="transition-transform duration-300 group-hover:translate-x-0.5"

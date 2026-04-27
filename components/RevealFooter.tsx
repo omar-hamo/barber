@@ -7,22 +7,16 @@ import MagneticWrapper from "./MagneticWrapper";
 import { useLenis } from "./LenisProvider";
 import { useShopStatus } from "@/hooks/useShopStatus";
 import { getPrefersReducedMotion } from "@/lib/prefersReducedMotion";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const socialLinks = [
-  { icon: Globe, label: "Website", href: "#" },
-  { icon: MessageCircle, label: "Chat", href: "#" },
-  { icon: Users, label: "Community", href: "#" },
+  { icon: Globe,         label: "Website",   href: "#" },
+  { icon: MessageCircle, label: "Chat",      href: "#" },
+  { icon: Users,         label: "Community", href: "#" },
 ];
 
-const EXPLORE = [
-  { label: "Home", id: "home" },
-  { label: "Services", id: "services" },
-  { label: "Pricing", id: "booking" },
-  { label: "Gallery", id: "gallery" },
-  { label: "Team", id: "team" },
-];
 
 interface Props {
   onBookClick?: () => void;
@@ -62,7 +56,7 @@ function NavLink({
   );
 }
 
-function JoinClubButton() {
+function JoinClubButton({ label }: { label: string }) {
   const [hover, setHover] = useState(false);
   return (
     <motion.button
@@ -85,7 +79,7 @@ function JoinClubButton() {
         } transition-colors duration-200`}
         style={{ fontFamily: "var(--font-inter)" }}
       >
-        Join the Club
+        {label}
       </span>
     </motion.button>
   );
@@ -97,6 +91,15 @@ export default function RevealFooter({ onBookClick }: Props) {
   const lenisRef = useLenis();
   const shop = useShopStatus();
   const reducedMotion = useMemo(() => getPrefersReducedMotion(), []);
+  const { t } = useLocale();
+
+  const EXPLORE = [
+    { label: t("footer.exploreHome"),     id: "home"     },
+    { label: t("footer.exploreServices"), id: "services" },
+    { label: t("footer.explorePricing"),  id: "booking"  },
+    { label: t("footer.exploreGallery"),  id: "gallery"  },
+    { label: t("footer.exploreTeam"),     id: "team"     },
+  ];
 
   const scrollToSection = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
@@ -148,9 +151,9 @@ export default function RevealFooter({ onBookClick }: Props) {
                   letterSpacing: "0.12em",
                 }}
               >
-                STAY SHARP.
+                {t("footer.staySharp")}
                 <br />
-                LOOK EXPENSIVE.
+                {t("footer.lookExpensive")}
               </div>
             </div>
 
@@ -160,7 +163,7 @@ export default function RevealFooter({ onBookClick }: Props) {
                   className="text-[0.55rem] tracking-[0.3em] uppercase text-gold/50 mb-2"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Inquiries
+                  {t("footer.inquiries")}
                 </p>
                 <a
                   href="tel:+31531234567"
@@ -177,7 +180,7 @@ export default function RevealFooter({ onBookClick }: Props) {
                   className="group inline-flex items-center gap-4 bg-gold text-obsidian px-12 py-5 font-bold text-[0.7rem] tracking-[0.25em] uppercase hover:bg-gold-light transition-all duration-500 shadow-2xl shadow-gold/10"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Book Appointment
+                  {t("footer.bookAppointment")}
                   <ArrowUpRight
                     size={16}
                     className="transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -216,8 +219,7 @@ export default function RevealFooter({ onBookClick }: Props) {
                 className="text-muted/70 text-sm leading-relaxed w-full max-w-none"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Premium grooming for the modern man. Located in the heart of
-                Enschede, we specialize in precision cuts and timeless style.
+                {t("footer.brandDesc")}
               </p>
               <div className="flex items-center gap-3 mt-4">
                 {socialLinks.map(({ icon: Icon, label, href }) => (
@@ -242,17 +244,17 @@ export default function RevealFooter({ onBookClick }: Props) {
                 className="text-[0.6rem] tracking-[0.4em] uppercase text-gold"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Location
+                {t("footer.locationLabel")}
               </h3>
               <address
                 className="not-italic text-muted/80 text-sm leading-loose"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                H.J. van Heekplein 12
-                <br />
-                7511 JK Enschede, NL
-                <br />
-                The Netherlands
+                  H.J. van Heekplein 12
+                  <br />
+                  7511 JK Enschede, NL
+                  <br />
+                  {t("footer.country")}
               </address>
               {shop && (
                 <div
@@ -275,11 +277,11 @@ export default function RevealFooter({ onBookClick }: Props) {
                 className="text-[0.6rem] tracking-[0.4em] uppercase text-gold"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Newsletter
+                {t("footer.newsletter")}
               </h3>
               {joined ? (
                 <p className="text-sm text-gold/80 italic">
-                  You&apos;re on the list. Stay sharp.
+                  {t("footer.newsletterSuccess")}
                 </p>
               ) : (
                 <form onSubmit={onNewsletter} className="flex flex-col gap-4">
@@ -288,11 +290,11 @@ export default function RevealFooter({ onBookClick }: Props) {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Email Address"
+                      placeholder={t("footer.emailPlaceholder")}
                       className="w-full bg-transparent text-sm placeholder:text-muted/30 focus:outline-none"
                     />
                   </div>
-                  <JoinClubButton />
+                  <JoinClubButton label={t("footer.joinClub")} />
                 </form>
               )}
             </motion.div>
@@ -306,7 +308,7 @@ export default function RevealFooter({ onBookClick }: Props) {
                 className="text-[0.6rem] tracking-[0.4em] uppercase text-gold"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Explore
+                {t("footer.exploreLabel")}
               </h3>
               <nav className="flex flex-col gap-4">
                 {EXPLORE.map((item) => (
@@ -327,8 +329,7 @@ export default function RevealFooter({ onBookClick }: Props) {
               className="text-warm-white/50 text-[0.55rem] tracking-[0.3em] uppercase"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              © {new Date().getFullYear()} Blade &amp; Co. Crafted with
-              Precision in Enschede.
+              © {new Date().getFullYear()} Blade &amp; Co. {t("footer.copyright")}
             </p>
             <div className="flex gap-8">
               <a
@@ -336,14 +337,14 @@ export default function RevealFooter({ onBookClick }: Props) {
                 className="text-warm-white/50 text-[0.55rem] tracking-[0.3em] uppercase hover:text-gold transition-colors duration-300"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Privacy
+                {t("footer.privacy")}
               </a>
               <a
                 href="#"
                 className="text-warm-white/50 text-[0.55rem] tracking-[0.3em] uppercase hover:text-gold transition-colors duration-300"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                Terms
+                {t("footer.terms")}
               </a>
             </div>
           </div>
